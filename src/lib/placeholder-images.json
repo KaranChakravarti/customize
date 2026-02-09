@@ -1,0 +1,28 @@
+{
+  "placeholderImages": [
+    {
+      "id": "hero-bg",
+      "description": "Abstract creative agency background",
+      "imageUrl": "https://images.unsplash.com/photo-1571101628768-6bae026844b6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxjcmVhdGl2ZSUyMGFnZW5jeXxlbnwwfHx8fDE3NzAwMjk0MzR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "creative agency"
+    },
+    {
+      "id": "project-web-1",
+      "description": "Modern website design project",
+      "imageUrl": "https://images.unsplash.com/photo-1760199789464-7d3989e22758?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8bW9kZXJuJTIwd2Vic2l0ZXxlbnwwfHx8fDE3NzAxNDc3Njh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "modern website"
+    },
+    {
+      "id": "project-app-1",
+      "description": "Mobile application interface",
+      "imageUrl": "https://images.unsplash.com/photo-1601972602237-8c79241e468b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxtb2JpbGUlMjBhcHB8ZW58MHx8fHwxNzcwMTM0MjYzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "mobile app"
+    },
+    {
+      "id": "team-1",
+      "description": "Agency founder",
+      "imageUrl": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8cHJvZmVzc2lvbmFsJTIwaGVhZHNob3R8ZW58MHx8fHwxNzcwMTAzOTM2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "professional headshot"
+    }
+  ]
+}
