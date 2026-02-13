@@ -1,5 +1,6 @@
 "use client";
 
+import CustomizeFeatureSection from '@/components/features/CustomizeFeatureSection';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
 import { WhatsAppButton } from '@/components/WhatsAppButton';
@@ -36,7 +37,9 @@ export default function Home() {
       <main className="flex-grow">
         {/* Hero Section */}
         <section className="relative h-[80vh] flex items-center overflow-hidden bg-primary">
-          <div className="absolute inset-0 z-0">
+          
+          {/* <div className="absolute inset-0 z-0">
+            
              <Image 
               src="https://images.unsplash.com/photo-1571101628768-6bae026844b6" 
               alt="Creative Agency" 
@@ -45,7 +48,7 @@ export default function Home() {
               priority
               data-ai-hint="creative agency"
              />
-          </div>
+          </div> */}
           <div className="container mx-auto px-4 relative z-10">
             <div className="max-w-3xl">
               <h1 className="text-5xl md:text-7xl font-bold font-headline text-white mb-6 leading-tight">
@@ -63,8 +66,24 @@ export default function Home() {
                 </Button>
               </div>
             </div>
+            
           </div>
+          <div className="container  px-4 relative z-10">
+          <Image
+                        src="/cc.gif" // Assuming bg.gif is in your public folder
+                        alt="Animated Background Illustration"
+                        width={500} // A more appropriate default width for an illustration
+                        height={300} // Maintain aspect ratio or adjust as needed
+                        layout="responsive" // Makes the image responsive within its container
+                        objectFit="contain" // Ensures the entire image is visible
+                        unoptimized={true} // Good for GIFs to preserve animation
+                        className="mx-auto rounded-md" // Centers the image and adds slight rounding
+                      />
+                      </div>
         </section>
+
+              {/* The Scrollytelling Section */}
+              <CustomizeFeatureSection />
 
         {/* Services Overview */}
         <section className="py-24 bg-background">
