@@ -21,11 +21,11 @@ export default function ServicesPage() {
   return (
     <div className="flex flex-col min-h-screen">
       <Navbar />
-      <main className="flex-grow bg-background py-20">
+      <main className="flex-grow glass bg-white backdrop-blur-sm py-20">
         <div className="container mx-auto px-4">
           <div className="text-center mb-20 space-y-4">
-            <h1 className="text-4xl md:text-6xl font-bold font-headline text-primary">What We Offer</h1>
-            <p className="text-muted-foreground max-w-2xl mx-auto">
+            <h1 className="text-white md:text-6xl font-bold heading-xl">What We Offer</h1>
+            <p className="text-white max-w-2xl mx-auto">
               Tailored digital solutions designed to help your business scale and succeed in a competitive landscape.
             </p>
           </div>

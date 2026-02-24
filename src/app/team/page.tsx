@@ -16,13 +16,13 @@ export default function TeamPage() {
   }, []);
 
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className="flex flex-col  min-h-screen">
       <Navbar />
-      <main className="flex-grow py-24 bg-white">
+      <main className="flex-grow py-24 glass bg-white backdrop-blur-sm">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16 space-y-4">
-            <h1 className="text-4xl md:text-6xl font-bold font-headline text-primary">Meet the Experts</h1>
-            <p className="text-muted-foreground max-w-2xl mx-auto">
+            <h1 className="text-white md:text-6xl font-bold heading-xl">Meet the Experts</h1>
+            <p className="text-white max-w-2xl mx-auto">
               Our diverse team of designers, developers, and strategists are dedicated to your success.
             </p>
           </div>

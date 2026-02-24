@@ -21,7 +21,7 @@ export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <nav className="sticky top-0 z-50 w-full bg-white/80 backdrop-blur-md border-b border-border">
+    <nav className="sticky top-0 z-50 w-full bg-white/10 backdrop-blur-md border-b border-white/20 shadow-sm">
       <div className="container mx-auto px-4 h-16 flex items-center justify-between">
         <Link href="/" className="flex items-center">
           <Image
@@ -32,7 +32,9 @@ export function Navbar() {
             priority
             style={{ borderRadius: '5px' }}
           />
+          <h1 className="text-xl font-bold gap-8 text-white">CREATE & CUSTOMIZE</h1>
         </Link>
+        
 
         {/* Desktop Nav */}
         <div className="hidden md:flex items-center gap-8">
@@ -41,8 +43,8 @@ export function Navbar() {
               key={item.href}
               href={item.href}
               className={cn(
-                "text-sm font-medium transition-colors hover:text-primary",
-                pathname === item.href ? "text-primary font-semibold" : "text-muted-foreground"
+                "text-lg font-bold transition-colors hover:text-white",
+                pathname === item.href ? "text-white font-semibold" : "text-muted-foreground"
               )}
             >
               {item.name}

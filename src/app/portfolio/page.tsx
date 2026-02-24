@@ -29,11 +29,11 @@ export default function PortfolioPage() {
   return (
     <div className="flex flex-col min-h-screen">
       <Navbar />
-      <main className="flex-grow py-24 bg-background">
+      <main className="flex-grow py-24 glass bg-white backdrop-blur-sm">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16 space-y-4">
-            <h1 className="text-4xl md:text-6xl font-bold font-headline">Our Portfolio</h1>
-            <p className="text-muted-foreground max-w-2xl mx-auto">
+            <h1 className="text-white md:text-6xl font-bold heading-xl">Our Portfolio</h1>
+            <p className="text-muted-foreground text-white  max-w-2xl mx-auto">
               A collection of our finest work across web, mobile, and brand design.
             </p>
           </div>
@@ -42,9 +42,13 @@ export default function PortfolioPage() {
             {filterButtons.map((btn) => (
               <Button
                 key={btn}
-                variant={filter === btn ? "default" : "outline"}
+                variant="default"
                 onClick={() => setFilter(btn)}
-                className={filter === btn ? "bg-primary" : ""}
+                className={
+                  filter === btn
+                    ? "opacity-100"
+                    : "opacity-70 hover:opacity-100"
+                }
               >
                 {btn}
               </Button>
@@ -53,7 +57,7 @@ export default function PortfolioPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {filteredProjects.map((project) => (
-              <Card key={project.id} className="group overflow-hidden border-none shadow-lg hover:shadow-xl transition-all">
+              <Card key={project.id}  className="group overflow-hidden shadow-lg hover:shadow-xl transition-all">
                 <div className="relative aspect-[4/3] overflow-hidden">
                   <Image
                     src={project.images[0] || `https://picsum.photos/seed/${project.id}/800/600`}
@@ -62,12 +66,12 @@ export default function PortfolioPage() {
                     className="object-cover group-hover:scale-110 transition-transform duration-500"
                   />
                   <div className="absolute top-4 left-4">
-                    <Badge className="bg-white/90 text-primary hover:bg-white">{project.projectType}</Badge>
+                    <Badge className="bg-white/90 text-primary heading-md hover:bg-white">{project.projectType}</Badge>
                   </div>
                 </div>
-                <CardContent className="p-6 bg-white">
+                <CardContent className="p-6 bg-transparent">
                   <h3 className="text-xl font-bold font-headline mb-2">{project.title}</h3>
-                  <p className="text-muted-foreground text-sm mb-4 line-clamp-2">{project.shortDescription}</p>
+                  <h1 className="font-white text-xl mb-4">{project.shortDescription}</h1>
                   <div className="flex items-center justify-between">
                     <Link href={`/portfolio/${project.id}`} className="text-primary font-bold text-sm flex items-center group-hover:gap-2 transition-all">
                       View Project <ArrowRight className="h-4 w-4 ml-1" />

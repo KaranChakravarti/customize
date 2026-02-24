@@ -10,6 +10,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
 import { Mail, Phone, MapPin, Send, MessageSquare } from 'lucide-react';
+import GlassCard from '@/components/GlassCard';
 
 export default function ContactPage() {
   const { toast } = useToast();
@@ -32,11 +33,11 @@ export default function ContactPage() {
   return (
     <div className="flex flex-col min-h-screen">
       <Navbar />
-      <main className="flex-grow bg-background py-20">
+      <main className="flex-grow glass py-20">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16 space-y-4">
-            <h1 className="text-4xl md:text-6xl font-bold font-headline">Let's Connect</h1>
-            <p className="text-muted-foreground max-w-2xl mx-auto">
+            <h1 className="text-4xl md:text-6xl font-bold text-white">Let's Connect</h1>
+            <p className="text-white max-w-2xl mx-auto">
               Ready to take your business to the next level? Fill out the form or reach us via WhatsApp.
             </p>
           </div>
@@ -44,45 +45,45 @@ export default function ContactPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 max-w-5xl mx-auto">
             <div className="space-y-8">
               <div className="grid gap-6">
-                <Card className="border-none shadow-md">
+                <GlassCard className="border-none shadow-md">
                   <CardContent className="p-6 flex items-start gap-4">
                     <div className="w-12 h-12 bg-primary rounded-xl flex items-center justify-center shrink-0">
                       <Mail className="text-white h-6 w-6" />
                     </div>
                     <div>
                       <h4 className="font-bold text-lg mb-1">Email Us</h4>
-                      <p className="text-muted-foreground">create2customize@gmail.com</p>
+                      <h1 className="text-white">create2customize@gmail.com</h1>
                     </div>
                   </CardContent>
-                </Card>
+                </GlassCard>
 
-                <Card className="border-none shadow-md">
+                <GlassCard>
                   <CardContent className="p-6 flex items-start gap-4">
                     <div className="w-12 h-12 bg-green-500 rounded-xl flex items-center justify-center shrink-0">
                       <MessageSquare className="text-white h-6 w-6" />
                     </div>
                     <div>
                       <h4 className="font-bold text-lg mb-1">WhatsApp</h4>
-                      <p className="text-muted-foreground">+91 84169 26214</p>
+                      <h1 className="text-white">+91 84169 26214</h1>
                     </div>
                   </CardContent>
-                </Card>
+                </GlassCard>
 
-                <Card className="border-none shadow-md">
+                <GlassCard>
                   <CardContent className="p-6 flex items-start gap-4">
                     <div className="w-12 h-12 bg-accent rounded-xl flex items-center justify-center shrink-0">
                       <MapPin className="text-primary h-6 w-6" />
                     </div>
                     <div>
                       <h4 className="font-bold text-lg mb-1">Location</h4>
-                      <p className="text-muted-foreground">hyderabad-500020, India</p>
+                      <h1 className="text-white">Hyderabad-5000 20, India</h1>
                     </div>
                   </CardContent>
-                </Card>
+                </GlassCard>
               </div>
             </div>
 
-            <Card className="border-none shadow-xl">
+            <GlassCard className="border-none shadow-xl">
               <CardContent className="p-8">
                 <form onSubmit={handleSubmit} className="space-y-6">
                   <div className="space-y-2">
@@ -123,7 +124,7 @@ export default function ContactPage() {
                   </Button>
                 </form>
               </CardContent>
-            </Card>
+            </GlassCard>
           </div>
         </div>
       </main>

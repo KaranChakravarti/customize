@@ -10,6 +10,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import { Quote } from 'lucide-react';
+import GlassCard from '@/components/GlassCard';
 
 export default function TestimonialsPage() {
   const [list, setList] = useState<Testimonial[]>([]);
@@ -30,11 +31,11 @@ export default function TestimonialsPage() {
   return (
     <div className="flex flex-col min-h-screen">
       <Navbar />
-      <main className="flex-grow py-24 bg-background">
+      <main className="flex-grow py-24 glass bg-white backdrop-blur-sm">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16 space-y-4">
-            <h1 className="text-4xl md:text-6xl font-bold font-headline text-primary">Client Success Stories</h1>
-            <p className="text-muted-foreground max-w-2xl mx-auto">
+            <h1 className="text-4xl md:text-6xl font-bold font-headline text-yellow-400 ">Client Success Stories</h1>
+            <p className="text-white max-w-2xl mx-auto">
               Don't just take our word for it. Hear what our international clients have to say about working with us.
             </p>
           </div>
@@ -61,13 +62,13 @@ export default function TestimonialsPage() {
             ))}
             {list.length === 0 && (
               <div className="col-span-full text-center py-20 bg-white/50 rounded-3xl border border-dashed border-border">
-                <p className="text-muted-foreground">Be the first to share your experience!</p>
+                <p className="text-white">Be the first to share your experience!</p>
               </div>
             )}
           </div>
 
           <div className="max-w-2xl mx-auto">
-            <Card className="border-none shadow-2xl bg-primary text-white p-2">
+            <GlassCard className="border-none shadow-2xl bg-primary text-white p-2">
               <CardContent className="p-8 space-y-8">
                 <div className="text-center">
                   <h2 className="text-2xl font-bold font-headline mb-2">Share Your Experience</h2>
@@ -102,7 +103,7 @@ export default function TestimonialsPage() {
                   </Button>
                 </form>
               </CardContent>
-            </Card>
+            </GlassCard>
           </div>
         </div>
       </main>
