@@ -56,7 +56,7 @@ export default function Home() {
                 <Button size="lg" className="bg-accent text-primary hover:bg-accent/90" asChild>
                   <Link href="/portfolio">View Our Work</Link>
                 </Button>
-                <Button size="lg" variant="outline" className="text-white border-white hover:bg-white hover:text-primary" asChild>
+                <Button size="lg" variant="outline" className="text-black text-xl border-white hover:bg-white hover:text-primary" asChild>
                   <Link href="/contact">Get in Touch</Link>
                 </Button>
               </div>

@@ -53,7 +53,7 @@ export default function AdminLoginPage() {
           <Alert className="bg-blue-50 border-blue-200 text-blue-800">
             <InfoIcon className="h-4 w-4 text-blue-600" />
             <AlertDescription className="text-xs">
-              Credentials: <span className="font-bold">Create</span> / <span className="font-bold">Create@2000</span>
+              Credentials: <span className="font-bold">UserName</span> / <span className="font-bold">Password</span>
             </AlertDescription>
           </Alert>
 

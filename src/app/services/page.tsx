@@ -29,13 +29,13 @@ export default function ServicesPage() {
               Tailored digital solutions designed to help your business scale and succeed in a competitive landscape.
             </p>
           </div>
-
+          
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-6xl mx-auto">
             {services.map((service, idx) => {
               const Icon = icons[idx % icons.length];
               return (
                 <Card key={service.id} className="border-none shadow-xl hover:shadow-2xl transition-all group rounded-3xl overflow-hidden">
-                  <div className="flex flex-col md:flex-row h-full">
+                  <div className="flex flex-col glass md:flex-row h-full">
                     <div className="bg-primary p-8 md:w-1/3 flex items-center justify-center group-hover:bg-primary/90 transition-colors">
                       <Icon className="h-16 w-16 text-accent" />
                     </div>
