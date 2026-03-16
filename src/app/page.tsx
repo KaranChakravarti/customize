@@ -29,8 +29,6 @@ export const metadata: Metadata = {
   },
 };
 
-"use client";
-
 import CustomizeFeatureSection from "@/components/features/CustomizeFeatureSection";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
@@ -47,7 +45,6 @@ import {
   ExternalLink,
 } from "lucide-react";
 import Image from "next/image";
-import { useEffect, useState } from "react";
 import { db, Project } from "@/lib/db";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -84,16 +81,10 @@ const features = [
 ];
 
 export default function Home() {
-  const [projects, setProjects] = useState<Project[]>([]);
-
-  useEffect(() => {
-    // Get visible projects and show the latest 3
-    const allProjects = db
-      .getProjects()
-      .filter((p) => p.isVisible)
-      .slice(0, 3);
-    setProjects(allProjects);
-  }, []);
+  const projects = db
+    .getProjects()
+    .filter((p) => p.isVisible)
+    .slice(0, 3);
 
   return (
     <div className="flex flex-col ">
