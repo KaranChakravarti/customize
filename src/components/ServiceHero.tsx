@@ -1,12 +1,11 @@
-import React from 'react';
-import Image from 'next/image';
+import React from "react";
+import Image from "next/image";
 
 // No props for now, but using FC makes it easy to add later.
 const ServiceHero: React.FC = () => {
   return (
-    <section className="relative w-full min-h-[60vh] md:min-h-[90vh] bg-transparent overflow-hidden flex flex-col font-sans">
+    <section className="relative w-[98%] mx-auto glass rounded-sm min-h-[60vh] md:min-h-[90vh] bg-transparent overflow-hidden flex flex-col font-sans">
       {/* Navigation Bar */}
-      
 
       {/* Main Content Area */}
       <div className="relative flex-grow flex flex-col items-center justify-start pt-8 md:pt-10">

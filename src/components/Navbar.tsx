@@ -8,7 +8,6 @@ import { Menu, X } from 'lucide-react';
 import { useState } from 'react';
 
 const navItems = [
-  { name: 'Home', href: '/' },
   { name: 'Services', href: '/services' },
   { name: 'Portfolio', href: '/portfolio' },
   { name: 'Team', href: '/team' },
@@ -43,8 +42,8 @@ export function Navbar() {
               key={item.href}
               href={item.href}
               className={cn(
-                "text-lg font-bold transition-colors hover:text-white",
-                pathname === item.href ? "text-white font-semibold" : "text-muted-foreground"
+                "text-lg font-bold transition-colors hover:text-blue-500 ",
+                pathname === item.href ? "text-blue-500 font-semibold" : "text-white"
               )}
             >
               {item.name}

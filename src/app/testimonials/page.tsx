@@ -34,7 +34,7 @@ export default function TestimonialsPage() {
       <main className="flex-grow py-24 glass bg-white backdrop-blur-sm">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16 space-y-4">
-            <h1 className="text-4xl md:text-6xl font-bold font-headline text-yellow-400 ">Client Success Stories</h1>
+            <h1 className="text-4xl md:text-6xl font-bold font-headline text-white ">Client Success Stories</h1>
             <p className="text-white max-w-2xl mx-auto">
               Don't just take our word for it. Hear what our international clients have to say about working with us.
             </p>
@@ -98,7 +98,7 @@ export default function TestimonialsPage() {
                     value={formData.content}
                     onChange={(e) => setFormData({...formData, content: e.target.value})}
                   />
-                  <Button type="submit" className="w-full bg-accent text-primary hover:bg-accent/90 font-bold h-12">
+                  <Button type="submit" className="w-full bg-blue-700 text-White hover:bg-accent/90 font-bold h-12">
                     Submit Testimonial
                   </Button>
                 </form>

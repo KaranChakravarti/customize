@@ -24,7 +24,7 @@ export default function RootLayout({
       </head>
       <body className="font-body antialiased relative min-h-screen">
          {/* Fixed Background for every page */}
-         <div className="fixed inset-0 w-full h-full -z-10 bg-black">
+         <div className="fixed inset-0 w-full h-full -z-10 ">
           <Image
             src="/bg5.gif"
             alt="Animated Background"

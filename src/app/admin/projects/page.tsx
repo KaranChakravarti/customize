@@ -18,6 +18,7 @@ export default function AdminProjectsPage() {
   const [projects, setProjects] = useState<Project[]>([]);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [isGenerating, setIsGenerating] = useState(false);
+  const [isUploading, setIsUploading] = useState(false);
   const { toast } = useToast();
 
   const [formData, setFormData] = useState<Omit<Project, 'id' | 'createdAt'>>({
@@ -83,23 +84,39 @@ export default function AdminProjectsPage() {
     setEditingId(null);
   };
 
-  const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = e.target.files;
     if (!files) return;
 
+    setIsUploading(true);
     const newImages: string[] = [...formData.images];
     
-    Array.from(files).forEach(file => {
-      const reader = new FileReader();
-      reader.onloadend = () => {
-        const base64String = reader.result as string;
-        if (newImages.length < 5) {
-          newImages.push(base64String);
-          setFormData(prev => ({ ...prev, images: [...newImages] }));
+    try {
+      for (const file of Array.from(files)) {
+        if (newImages.length >= 5) break;
+
+        const uploadData = new FormData();
+        uploadData.append("file", file);
+
+        const res = await fetch("/api/upload", {
+          method: "POST",
+          body: uploadData,
+        });
+
+        const data = await res.json();
+        
+        if (data && data.secure_url) {
+          newImages.push(data.secure_url);
+        } else {
+          toast({ variant: "destructive", title: "Upload Failed", description: "Could not upload image to Cloudinary." });
         }
-      };
-      reader.readAsDataURL(file);
-    });
+      }
+      setFormData(prev => ({ ...prev, images: newImages }));
+    } catch (error) {
+      toast({ variant: "destructive", title: "Upload Error", description: "An error occurred during upload." });
+    } finally {
+      setIsUploading(false);
+    }
   };
 
   const removeImage = (index: number) => {
@@ -224,15 +241,16 @@ export default function AdminProjectsPage() {
                     </div>
                   ))}
                   {formData.images.length < 5 && (
-                    <label className="aspect-square flex flex-col items-center justify-center border-2 border-dashed rounded-lg cursor-pointer hover:bg-slate-50 transition-colors">
-                      <Upload className="h-6 w-6 text-muted-foreground mb-1" />
-                      <span className="text-[10px] text-muted-foreground">Upload</span>
+                    <label className={`aspect-square flex flex-col items-center justify-center border-2 border-dashed rounded-lg ${isUploading ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer hover:bg-slate-50'} transition-colors`}>
+                      {isUploading ? <Loader2 className="h-6 w-6 text-muted-foreground mb-1 animate-spin" /> : <Upload className="h-6 w-6 text-muted-foreground mb-1" />}
+                      <span className="text-[10px] text-muted-foreground">{isUploading ? 'Uploading...' : 'Upload'}</span>
                       <input 
                         type="file" 
                         accept="image/*" 
                         multiple 
                         className="hidden" 
                         onChange={handleImageUpload} 
+                        disabled={isUploading}
                       />
                     </label>
                   )}
