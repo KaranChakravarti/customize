@@ -1,3 +1,34 @@
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Home | Create & Customize',
+  description:
+    'Home of Create & Customize digital agency: web design, app development, graphic design, SEO, and long-term maintenance.',
+  openGraph: {
+    title: 'Home | Create & Customize',
+    description:
+      'Home of Create & Customize digital agency: web design, app development, graphic design, SEO, and long-term maintenance.',
+    url: 'https://www.example.com',
+    type: 'website',
+    siteName: 'Create & Customize',
+    images: [
+      {
+        url: 'https://www.example.com/og-home.png',
+        width: 1200,
+        height: 630,
+        alt: 'Create & Customize homepage',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Home | Create & Customize',
+    description:
+      'Home of Create & Customize digital agency: web design, app development, graphic design, SEO, and long-term maintenance.',
+    creator: '@yourhandle',
+  },
+};
+
 "use client";
 
 import CustomizeFeatureSection from "@/components/features/CustomizeFeatureSection";
@@ -21,6 +52,7 @@ import { db, Project } from "@/lib/db";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import ServiceHero from "@/components/ServiceHero";
+import ServicesMegaMenu from "@/components/ServicesMegaMenu";
 import GlassCard from "@/components/GlassCard";
 
 const features = [
@@ -64,13 +96,25 @@ export default function Home() {
   }, []);
 
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className="flex flex-col ">
       <Navbar />
       <ServiceHero />
 
-      <main className="flex-grow w-[98%] mx-auto glass m-2 rounded-sm">
+      <section className="container mx-auto max-w-screen-xl px-4 bg-white/5 border border-white/20 rounded-2xl p-6 mt-6">
+        <h2 className="text-2xl font-bold text-white mb-4">Explore Services</h2>
+        <p className="text-sm text-gray-300 mb-4">
+          Hover the brand or the Services menu to reveal full service categories. (Home section always open.)
+        </p>
+        <div className="w-full overflow-x-auto">
+          <div className="min-w-[860px]">
+            <ServicesMegaMenu alwaysOpen />
+          </div>
+        </div>
+      </section>
+
+      <main className="flex-grow   m-2 rounded-sm">
         {/* Hero Section */}
-        <section className="relative h-[80vh] flex items-center overflow-hidden">
+        <section className="relative   flex items-center overflow-hidden">
           <GlassCard>
             <div className="container mx-auto  px-4 justify-center  z-10">
               <div className="max-w-3xl">

@@ -17,7 +17,7 @@ export function Footer() {
             priority
             style={{ borderRadius: '5px' }}
           />
-          <h1 className="text-xl font-bold gap-8 text-white">CREATE & CUSTOMIZE</h1>
+          <h1 className="text-xl font-bold gap-8 p-2 text-white">CREATE & CUSTOMIZE</h1>
         </Link>
           <p className="text-white/80 text-sm">
             Premium agency delivering world-class digital solutions in Website Development, Apps, and Creative Design.

@@ -31,7 +31,7 @@ export default function TestimonialsPage() {
   return (
     <div className="flex flex-col min-h-screen">
       <Navbar />
-      <main className="flex-grow py-24 glass bg-white backdrop-blur-sm">
+      <main className="flex-grow py-24 ">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16 space-y-4">
             <h1 className="text-4xl md:text-6xl font-bold font-headline text-white ">Client Success Stories</h1>
@@ -61,8 +61,8 @@ export default function TestimonialsPage() {
               </Card>
             ))}
             {list.length === 0 && (
-              <div className="col-span-full text-center py-20 bg-white/50 rounded-3xl border border-dashed border-border">
-                <p className="text-white">Be the first to share your experience!</p>
+              <div className="col-span-full text-center py-20 bg-black/50 rounded-3xl border border-dashed border-black">
+                <p className="text-white text-xl font-bold">Be the first to share your experience!</p>
               </div>
             )}
           </div>

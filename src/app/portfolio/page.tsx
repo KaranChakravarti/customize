@@ -29,7 +29,7 @@ export default function PortfolioPage() {
   return (
     <div className="flex flex-col min-h-screen">
       <Navbar />
-      <main className="flex-grow py-24 glass bg-white backdrop-blur-sm">
+      <main className="flex-grow py-24  ">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16 space-y-4">
             <h1 className="text-white md:text-6xl font-bold heading-xl">Our Portfolio</h1>

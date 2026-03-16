@@ -33,7 +33,7 @@ export default function ContactPage() {
   return (
     <div className="flex flex-col min-h-screen">
       <Navbar />
-      <main className="flex-grow glass py-20">
+      <main className="flex-grow  py-20">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16 space-y-4">
             <h1 className="text-4xl md:text-6xl font-bold text-white">Let's Connect</h1>

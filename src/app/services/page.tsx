@@ -21,7 +21,7 @@ export default function ServicesPage() {
   return (
     <div className="flex flex-col min-h-screen">
       <Navbar />
-      <main className="flex-grow glass bg-white backdrop-blur-sm py-20">
+      <main className="flex-grow py-24  ">
         <div className="container mx-auto px-4">
           <div className="text-center mb-20 space-y-4">
             <h1 className="text-white md:text-6xl font-bold heading-xl">What We Offer</h1>

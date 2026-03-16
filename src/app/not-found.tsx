@@ -25,7 +25,7 @@ export default function NotFound() {
 
       <main className="flex-grow flex items-center justify-center p-4">
         {/* Glass Effect Container */}
-        <div className="max-w-xl w-full mx-auto p-12 text-center rounded-2xl shadow-2xl bg-white/30 backdrop-blur-xl border border-white/40">
+        <div className="max-w-xl w-full mx-auto p-12 text-center rounded-2xl shadow-2xl m-10 bg-white/10 backdrop-blur-xl border border-white/90">
           
           {/* 404 Heading */}
           <h1 className="text-8xl font-extrabold text-gray-900 mb-2 drop-shadow-sm">

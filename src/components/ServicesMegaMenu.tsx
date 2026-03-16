@@ -115,16 +115,31 @@ const servicesData: ServiceCategory[] = [
   },
 ];
 
+type ServicesMegaMenuProps = {
+  isOpen?: boolean;
+  alwaysOpen?: boolean;
+};
+
 // --- Component ---
-export default function ServicesMegaMenu() {
+export default function ServicesMegaMenu({ isOpen: controlledOpen, alwaysOpen = false }: ServicesMegaMenuProps) {
   const [activeTab, setActiveTab] = useState<string>(servicesData[0].id);
+  const [isHovered, setIsHovered] = useState(false);
 
   const activeCategory = servicesData.find((c) => c.id === activeTab) || servicesData[0];
+  const open = alwaysOpen || Boolean(controlledOpen || isHovered);
+
+  const dropdownWrapperClass = alwaysOpen
+    ? 'relative mt-2 w-full max-w-[980px]'
+    : 'absolute top-full left-1/2 mt-2 w-[850px] -translate-x-1/2';
 
   return (
-    <div className="group relative inline-block">
+    <div
+      className={`relative ${alwaysOpen ? 'w-full' : 'inline-block'}`}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+    >
       {/* Trigger Button (Navbar Link) */}
-      <button className="flex items-center gap-1 px-4 py-2 text-sm font-semibold text-slate-700 hover:text-blue-600 transition-colors">
+      <button className="flex items-center gap-1 px-4 py-2 text-lg font-bold text-white hover:text-blue-500 transition-colors">
         Services
         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
@@ -132,7 +147,13 @@ export default function ServicesMegaMenu() {
       </button>
 
       {/* Mega Menu Dropdown */}
-      <div className="absolute top-full left-0 mt-2 w-[850px] opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+      <div
+        className={`${dropdownWrapperClass} transition-all duration-200 z-50 ${
+          open
+            ? 'opacity-100 visible pointer-events-auto'
+            : 'opacity-0 invisible pointer-events-none'
+        }`}
+      >
         <div className="flex bg-[#f8faff] rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
           
           {/* Left Sidebar */}
